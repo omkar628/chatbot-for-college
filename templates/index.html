@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+
+<html>
+<head>
+
+<title>YCCE AI Assistant</title>
+
+<link rel="stylesheet" href="/static/style.css">
+
+</head>
+
+<body>
+
+<div class="background"></div>
+
+<div class="glass-card">
+
+<div class="header">
+🎓 YCCE AI Assistant
+</div>
+
+<div id="chat-box" class="chat-box">
+
+<div class="message bot">
+<div class="avatar">🤖</div>
+<div class="bubble">
+Hello! I'm the YCCE AI assistant.  
+Ask me anything about admissions, courses or campus.
+</div>
+</div>
+
+</div>
+
+<div class="input-area">
+
+<input
+id="message"
+placeholder="Ask about YCCE..."
+autocomplete="off"
+/>
+
+<button onclick="sendMessage()">➤</button>
+
+</div>
+
+</div>
+
+<script>
+
+async function sendMessage(){
+
+let input = document.getElementById("message")
+let msg = input.value.trim()
+
+if(msg==="") return
+
+let chat = document.getElementById("chat-box")
+
+chat.innerHTML += `
+<div class="message user">
+<div class="avatar">🧑</div>
+<div class="bubble">${msg}</div>
+</div>
+`
+
+chat.innerHTML += `
+<div class="message bot" id="typing">
+<div class="avatar">🤖</div>
+<div class="bubble typing">
+<span></span><span></span><span></span>
+</div>
+</div>
+`
+
+chat.scrollTop = chat.scrollHeight
+
+let res = await fetch("/chat",{
+method:"POST",
+headers:{
+"Content-Type":"application/json"
+},
+body:JSON.stringify({message:msg})
+})
+
+let data = await res.json()
+
+document.getElementById("typing").remove()
+
+chat.innerHTML += `
+<div class="message bot">
+<div class="avatar">🤖</div>
+<div class="bubble">${data.response}</div>
+</div>
+`
+
+chat.scrollTop = chat.scrollHeight
+
+input.value=""
+
+}
+
+document.getElementById("message").addEventListener("keypress",function(e){
+if(e.key==="Enter"){
+sendMessage()
+}
+})
+
+</script>
+
+</body>
+</html>

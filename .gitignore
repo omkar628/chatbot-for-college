@@ -1,0 +1,18 @@
+# Virtual Environment
+myvenv/
+
+# Environment Variables (Keep API keys safe!)
+.env
+
+# Python Cache
+__pycache__/
+**/__pycache__/
+*.pyc
+
+# Vector Database (Binary files can get huge, best to generate them locally)
+vectorstore/
+*.faiss
+*.pkl
+
+# OS generated files
+.DS_Store
