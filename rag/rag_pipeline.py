@@ -1,5 +1,5 @@
 from google import genai
-from config import GEMINI_API_KEY
+from config import GROQ_API_KEY
 from .faiss_loader import load_vector_db
 
 client = None
@@ -9,7 +9,7 @@ def _init():
     global client, vector_db
 
     if client is None:
-        client = genai.Client(api_key=GEMINI_API_KEY)
+        client = genai.Client(api_key=GROQ_API_KEY)
 
     if vector_db is None:
         vector_db = load_vector_db()
